@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VetBoss Furniture &amp; Landscape</title>
+    <style>
+      /* 
+        CSS Section: Universal Reset 
+        The * selector targets EVERY element on the page.
+        This is a common "CSS Reset" technique to remove default browser spacing.
+        */
+      * {
+        /* 
+            Removes default margin from all elements (paragraphs, headings)
+            No outside space.
+            */
+        margin: 0;
+
+        /* Moves default padding from all elements.
+            No inside space.
+            */
+        padding: 0;
+
+        /* 
+            Makes width and height calculations include padding and border.
+            Sizes are easier to predict
+             */
+        box-sizing: border-box;
+      }
+      /* 
+            CSS SECTION: HERO SECTION
+            The hero section is the large full-screen intro section with a video in the background.
+                  
+            .hero class styles the main hero container.
+            position: relative allows child elements to be positioned absolutely inside of it.
+            */
+      .hero {
+        position: relative;
+
+        /* 100% of the parent width, as wide as the screen. */
+        width: 100%;
+
+        /* 100vh = 100% of the viewport height (full screen height) */
+        height: 100vh;
+
+        /* Hides any content that overflows the container. Crops video if too big and hides excess. */
+        overflow: hidden;
+      }
+      /*
+                Styles the <video> element inside .hero. 
+                position: absolute removes it from normal flow so we can layer it.
+                */
+      .hero video {
+        position: absolute;
+
+        /* Start at the top left corner of the hero. */
+        top: 0;
+        left: 0;
+
+        /* Ensures the video covers the full width even if slightly cropped. */
+        min-width: 100%;
+
+        /* Ensures video covers the full height even if slightly cropped. */
+        min-height: 100%;
+
+        /* Scales the video nicely while maintaining its aspect ratio (won't stretch and keeps video quality). */
+        object-fit: cover;
+
+        /* Places video behind other content (z-index is layering). */
+        z-index: 0;
+      }
+
+      /* 
+                .hero::before creates a dark overlay on top of the video 
+                ::before adds an extra empty layer to the hero.
+                It is a dark see-through film over the video.
+                This makes white text readable over the bright video.
+                */
+      .hero::before {
+        /* Empty layer. ::before needs this line to show up. */
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+
+        /* Covers the whole hero. */
+        width: 100%;
+        height: 100%;
+
+        /* rgba is a see-though color. 0.4 = 40% dark. */
+        background: rgba(0, 0, 0, 0.4);
+
+        /* Places the overlay above the video but below the text. */
+        z-index: 1;
+      }
+
+      /* 
+                .hero-content holds the heading, paragraph, and buttons.
+                position: relative + z-index: 2; brings it above the overlay.
+                */
+      .hero-content {
+        position: relative;
+        z-index: 2;
+
+        /* Text color will be white. */
+        color: white;
+
+        /* Centers the text inside the box. */
+        text-align: center;
+
+        /* Vertically center content using top + a transform trick. */
+        top: 50%;
+        transform: translateY(-50%);
+
+        /* Zero inside space top and bottom, 20px of inside space left and right. */
+        padding: 0 20px;
+
+        /* Adds a subtle shadow so the text remains readable over the video. */
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+      }
+
+      /* 
+                Styles the main heading inside hero.
+                rem is a unit of size for fonts: 3rem = 3 times the normal text or "power of".
+                It is relative to the root (root is HTML)
+                */
+      .hero-content h1 {
+        font-size: 3rem;
+
+        /* Space under the heading. */
+        margin-bottom: 1rem;
+      }
+
+      /* Styles the paragraph inside hero. */
+      .hero-content p {
+        font-size: 1.2rem;
+        margin-bottom: 2rem;
+
+        /* The text box is never wider than 600px. */
+        max-width: 600px;
+
+        /* 
+                    Centers the paragraph horizontally. 
+                    auto on both sides centers the text box.
+                    */
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      /* Container for the call-to-action buttons. It uses a flexbox (adjusts itself). */
+      .hero-buttons {
+        /* Flexbox: the buttons line up along the main axis. */
+        display: flex;
+
+        /* Groups the button in the middle of the main axis. */
+        justify-content: center;
+
+        /* Allows buttons to wrap to the next line on small screens. */
+        flex-wrap: wrap;
+
+        /* 16px of space between the buttons. */
+        gap: 16px;
+      }
+
+      /*
+                CSS SECTION: BUTTONS
+                Base button style used by both light and dark buttons.
+                */
+      .btn {
+        /* Removes default underline from hyperlinks. */
+        text-decoration: none;
+
+        /* Semi-transparent white background at 20%. */
+        background-color: rgba(255, 255, 255, 0.2);
+
+        /* A 2px solid white outline. */
+        border: 2px solid white;
+        color: white;
+
+        /* Inside space: 12px top and bottom, 28px on both sides. */
+        padding: 12px 28px;
+
+        /* Rounded edges - makes the button look pill-shaped. */
+        border-radius: 30px;
+
+        /* Changes happen smoothly over 0.3 seconds and not all at once. Affects scrolling and smoothing on buttons. */
+        transition: all 0.3s ease;
+
+        /* Change mouse to a pointer finger when hovering over a button. */
+        cursor: pointer;
+      }
+
+      /* 
+                Hover state for normal buttons.
+                (sudo class) :hover = when the mouse is on the button it turns solid white.
+                */
+      .btn:hover {
+        background-color: white;
+        color: black;
+      }
+    </style>
+  </head>
+  <body></body>
+</html>
