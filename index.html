@@ -199,7 +199,225 @@
         background-color: white;
         color: black;
       }
+
+      /* 
+      Dark variant of the button, an extra class that makes the button dark. 
+      a link can have two classes: class = "btn btn-dark". 
+      */
+      .btn-dark {
+        background-color: rgba(0, 0, 0, 0.6);
+        border-color: rgba(255, 255, 255, 0.3);
+      }
+
+      /* Hover state for dark button. */
+      .btn-dark:hover {
+        background-color: black;
+        color: white;
+        border-color: white;
+      }
+
+      /* 
+    CSS SECTION: CARD SECTION 
+    */
+      .card-section {
+        /* #f5f5f5 is a very light gray color */
+        background-color: #f5f5f5;
+
+        /* Inside space: 80px top and bottom, 24px on the sides. */
+        padding: 80px 24px;
+        text-align: center;
+      }
+
+      /* The "Our Featured Services" heading styling. */
+      .card-section h2 {
+        font-size: 2rem;
+        margin-bottom: 48px;
+        color: #222;
+      }
+
+      /* 
+    .card-container uses CSS grid for reponsive card layout.
+    repeat(auto-fit, minmax(260px, 1fr)) creates as many columns as we can fit, with each column being at least 260px wide.
+    */
+      .card-container {
+        /* turns on the grid. */
+        display: grid;
+
+        /* Each column is at least 260px wide. Wider screens fit more columns. */
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+
+        /* Space between the cars/columns. */
+        gap: 30px;
+
+        /* Never wider than 1200px. */
+        max-width: 1200px;
+
+        /* 0 on top and bottom, auto on the sides = centered. */
+        margin: 0 auto;
+      }
+
+      /* 
+    Individual card styling, one card: a white box with rounded corners and a soft shadow. 
+    */
+      .card {
+        background-color: white;
+        border-radius: 16px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+
+        /* Initial state for scroll animation */
+        transform: translateY(40px);
+        opacity: 0;
+
+        /* 
+      Smooth animation when .show class is added, the move and fade-in each take 0.6 seconds.
+      */
+        transition:
+          transform 0.6s ease,
+          opacity 0.6s ease;
+      }
+
+      /* 
+    JavaScript adds the class "show" when a card scrolls into view.
+    The card then slides up and fades in.
+    */
+      .card.show {
+        transform: translateY(0);
+        opacity: 1;
+      }
+
+      /* Hover lift effect. */
+      .card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      }
+
+      /* Every card picture is the same size, */
+      .card img {
+        width: 100%;
+        height: 200px;
+
+        /* Fills the space without stretching the picture. */
+        object-fit: cover;
+      }
+
+      /* Space inside the text part of the card. */
+      .card-content {
+        padding: 20px;
+      }
+
+      /* The card title. */
+      .card-content h3 {
+        font-size: 1.3rem;
+        margin-bottom: 8px;
+        color: #222;
+      }
+
+      /* The card text */
+      .card-content p {
+        font-size: 0.95rem;
+        color: #636262;
+
+        /* More space between lines so it is easy to read. */
+        line-height: 1.6;
+        margin-bottom: 16px;
+      }
+
+      /* Turns the "Read More" link into a blue button. */
+      .card-content a {
+        text-decoration: none;
+        color: white;
+        background-color: #007bff;
+        padding: 10px 20px;
+        border-radius: 8px;
+
+        /* Inline-block lets a link have padding like a box. */
+        display: inline-block;
+
+        /* Color change takes 0.3 seconds. */
+        transition: background-color 0.3s ease;
+      }
+
+      /* A darker blue when the mouse is on it. */
+      .card-content a:hover {
+        background-color: #0056b3;
+      }
+
+      /* 
+      CSS SECTION: FOOTER
+      */
+      .footer {
+        background-color: #111;
+        color: white;
+        width: 100%;
+        padding: 32px 24px;
+        text-align: center;
+      }
+
+      .footer p {
+        font-size: 0.9rem;
+        color: #aaa;
+      }
+
+      /*
+      CSS SECTION: RESPONSIVE DESIGN (MEDIA QUERY)
+      A media query: these rules only work on screens 640px wide or smaller.
+      This is how the page fits on phones.
+      */
+      @media (max-width: 640px) {
+        .hero-content h1 {
+          font-size: 2rem;
+        }
+
+        .hero-content p {
+          font-size: 1rem;
+        }
+
+        .card-section {
+          padding: 48px 16px;
+        }
+      }
     </style>
   </head>
-  <body></body>
+
+  <!-- 
+  The body: Everything the user sees on the page, contains all visible content. 
+  -->
+  <body>
+    <!-- HERO SECTION: The big banner at the top. -->
+    <section class="hero">
+      <!-- 
+      Video element with modern attributes: autoplay + muted + loop = common pattern for background videos.
+      playsinline = required for autoplay on iOS Safari.
+      -->
+      <video autoplay muted loop playsinline>
+        <!-- 
+        Source file for the video.
+        In a real project this path must point to an actual video file.
+         -->
+        <source src="videos/Hero Furniture BG13.mp4" type="video/mp4" />
+
+        <!-- Fallback text shown if browser support video. -->
+        Your browser does not support the video tag.
+      </video>
+
+      <!-- A div is plain box. This one holds words and buttons. -->
+      <div class="hero-content">
+        <!-- h1 is the main heading. Only one per page.-->
+        <h1>Your Place For Everything Furniture and Landscape</h1>
+
+        <!-- p is a paragraph of text. -->
+        <p>
+          We design and create inviting outdoor environments for your home and
+          gatherings.
+        </p>
+
+        <!-- The box for the one button (the flexbox CSS works on it.) -->
+        <div class="hero-buttons">
+          <!-- Internal link that scrolls to the cards section. -->
+          <a href="#cards" class="btn">Learn More</a>
+        </div>
+      </div>
+    </section>
+  </body>
 </html>
